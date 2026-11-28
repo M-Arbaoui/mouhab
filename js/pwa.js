@@ -39,3 +39,25 @@
     navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!done){done=true;location.reload()}});
   }
 })();
+
+/* G13: block zoom gestures, copy and context menu outside form fields */
+(function(){
+  const field=e=>e.target&&e.target.closest&&e.target.closest('input,textarea,select,[contenteditable="true"]');
+  ['copy','cut','contextmenu','selectstart','dragstart'].forEach(t=>document.addEventListener(t,e=>{if(!field(e))e.preventDefault()},true));
+  ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
+  document.addEventListener('touchmove',e=>{if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
+  document.addEventListener('wheel',e=>{if(e.ctrlKey)e.preventDefault()},{passive:false});
+  document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&['+','-','=','0'].includes(e.key))e.preventDefault()});
+})();
+
+/* G13: light deterrents only (right-click, F12, view-source, devtools shortcuts, image drag) */
+(function(){
+  try{
+    document.addEventListener('keydown',function(e){
+      const k=(e.key||'').toLowerCase(),c=e.ctrlKey||e.metaKey;
+      if(e.key==='F12'||(c&&e.shiftKey&&['i','j','c'].includes(k))||(c&&k==='u')||(c&&k==='s'))e.preventDefault();
+    },true);
+    const noImg=()=>document.querySelectorAll('img:not([draggable])').forEach(i=>i.setAttribute('draggable','false'));
+    noImg();new MutationObserver(noImg).observe(document.documentElement,{childList:true,subtree:true});
+  }catch(_){}
+})();

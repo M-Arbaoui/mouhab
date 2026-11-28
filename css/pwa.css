@@ -17,3 +17,19 @@ html{overscroll-behavior-y:none}
  .tp-poster-wrap{margin-top:56px}
 }
 .pv-modal,#pv-overlay{display:none!important}
+
+/* G13: no pinch/double-tap zoom, no text selection or copy on the UI (inputs stay usable) */
+html,body{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,select{-webkit-user-select:text;user-select:text;touch-action:manipulation}
+img{-webkit-user-drag:none;user-drag:none}
+
+/* G13: no tap flash. Keyboard focus ring stays via :focus-visible */
+*{-webkit-tap-highlight-color:transparent}
+*:focus:not(:focus-visible){outline:none!important}
+::selection{background:transparent;color:inherit}
+input::selection,textarea::selection{background:rgba(201,169,110,.35)}
+a,button,.card,[role="button"]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+
+/* G13: images can't be long-press saved or dragged */
+img,picture,video{-webkit-touch-callout:none;-webkit-user-drag:none;user-drag:none}

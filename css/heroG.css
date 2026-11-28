@@ -175,3 +175,12 @@
 
 /* sources: names only, single Suggested marker */
 .srv-tag,.srv-untested{display:none!important}
+
+/* G13: before the new hero is built, the old empty gold-border frame must never show.
+   Keep the space (no jump) but draw nothing. */
+.cat-spot:not(.hA):not(.none){
+  visibility:hidden!important;border:0!important;background:none!important;box-shadow:none!important;
+  margin:calc(var(--nav-h) + 18px) 0 6px!important;border-radius:0!important;
+  min-height:clamp(300px,min(40vw,62vh),620px)!important;
+}
+@media(max-width:700px){.cat-spot:not(.hA):not(.none){margin:calc(var(--nav-h) + 8px) 0 0!important}}
