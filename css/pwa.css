@@ -16,3 +16,4 @@ html{overscroll-behavior-y:none}
  .nav-search-btn,#search-icon-btn{min-width:44px;min-height:44px}
  .tp-poster-wrap{margin-top:56px}
 }
+.pv-modal,#pv-overlay{display:none!important}

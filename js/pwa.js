@@ -31,3 +31,11 @@
     navigator.serviceWorker.getRegistration().then(r=>{r&&r.update().catch(()=>{})}).catch(()=>{});
   }
 })();
+/* cleanup: remove leftovers of an old removed feature, and reload once when a new service worker takes over */
+(function(){
+  document.querySelectorAll('.pv-modal,#pv-overlay').forEach(e=>e.remove());
+  if('serviceWorker' in navigator){
+    const had=!!navigator.serviceWorker.controller;let done=false;
+    navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!done){done=true;location.reload()}});
+  }
+})();
