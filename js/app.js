@@ -6,8 +6,10 @@
    ═══════════════════════════════════════════════ */
 'use strict';
 
-const TMDB_KEY  = 'e79205984c6394afec4499019f32f679';
-const TMDB_BASE = 'https://api.themoviedb.org/3';
+// The TMDB key is no longer in this file. Requests go to our own Vercel
+// function (/api/tmdb), which adds the key server-side from the TMDB_KEY
+// environment variable, so the key never reaches the browser.
+const TMDB_API  = '/api/tmdb';
 const TMDB_IMG  = 'https://image.tmdb.org/t/p';
 
 // Home page genre chips jump straight to the matching genre rail further down
@@ -107,8 +109,7 @@ function addHist(item){
 
 /* ── TMDB API ── */
 async function api(path,params={}){
-  const url=new URL(`${TMDB_BASE}${path}`);
-  url.searchParams.set('api_key',TMDB_KEY);
+  const url=new URL(`${TMDB_API}${path}`,location.origin);
   url.searchParams.set('language','en-US');
   // Applied to every request. Harmless on endpoints that don't use this
   // param (details, person, trending) — TMDB just ignores it there.

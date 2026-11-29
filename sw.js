@@ -4,9 +4,9 @@
    Network-first: TMDB API
    Never cache: stream embeds
    ═══════════════════════════════════════════════ */
-const CACHE     = 'watchy-shell-v20I';
-const API_CACHE = 'watchy-api-v20I';
-const IMG_CACHE = 'watchy-img-v20I';
+const CACHE     = 'watchy-shell-v20J';
+const API_CACHE = 'watchy-api-v20J';
+const IMG_CACHE = 'watchy-img-v20J';
 
 const SHELL = [
   './',
@@ -68,6 +68,14 @@ self.addEventListener('fetch', e => {
 
   // TMDB API — network-first, stale fallback, 8s timeout
   if (url.hostname === 'api.themoviedb.org') {
+    e.respondWith(networkFirst(e.request, API_CACHE, 8000));
+    return;
+  }
+
+  // Our own TMDB proxy (/api/tmdb/...) — same network-first treatment.
+  // Without this branch the app-shell handler below would cache API
+  // responses into the shell cache.
+  if (url.hostname === self.location.hostname && url.pathname.startsWith('/api/')) {
     e.respondWith(networkFirst(e.request, API_CACHE, 8000));
     return;
   }
