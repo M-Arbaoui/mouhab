@@ -662,15 +662,28 @@ const SERVERS=[
     ['embedmaster','EmbedMaster','embedmaster.com'],['vidqueen','VidQueen','vidqueen.st'],
     ['cinezo','Cinezo','cinezo.st'],['vidy','Vidy','www.vidy.st'],
     ['vidbolt','VidBolt','vidbolt.pro'],['atlantic','Atlantic','atlantic.bz'],
-    ['aether','Aether','aether.ist'],['stellar','Stellar','stellar.rip'],
+    ['aether','Aether','aether.ist'],
     ['vidmario','VidMario','player.vidmario.net'],['vidspark','VidSpark','vidspark.to'],
-    ['bingr','Bingr','bingr.one'],['peachify','Peachify','peachify.net'],
-    ['cinemaos','CinemaOS','cinemaos.live'],
+    ['vidly','Vidly','vidly.pro'],['peachify','Peachify','peachify.net'],
   ].map(([id,label,host])=>({
     id,label,tag:'New',untested:true,
     movie:tid=>`https://${host}/movie/${tid}`,
     tv:(tid,s,e)=>`https://${host}/tv/${tid}/${s}/${e}`,
   })),
+  // Stellar and CinemaOS use the exact embed addresses supplied by the owner
+  // (query strings kept as given). The episode shapes below are the same
+  // pattern extended with /{season}/{episode}; the owner supplied movie
+  // examples only, so the episode form is an assumption.
+  {
+    id:'stellar', label:'Stellar', tag:'New',
+    movie:id=>`https://stellar.rip/en/watch/embed/movie/${id}?theme=9B8CFF&title=true&poster=true&autoPlay=false&startAt=0`,
+    tv:(id,s,e)=>`https://stellar.rip/en/watch/embed/tv/${id}/${s}/${e}?theme=9B8CFF&title=true&poster=true&autoPlay=false&startAt=0`,
+  },
+  {
+    id:'cinemaos', label:'CinemaOS', tag:'New',
+    movie:id=>`https://cinemaos.tech/player/${id}?theme=9a733c`,
+    tv:(id,s,e)=>`https://cinemaos.tech/player/${id}/${s}/${e}?theme=9a733c`,
+  },
   // ani.pm is anime-only (kinds) and needs an AniList id, which TMDB doesn't
   // have — resolveAniPm() looks the title up first, so it returns a Promise.
   { id:'anipm',     label:'AniPM',     tag:'NEW', kinds:['anime'], lang:'sub', resolve:ctx=>resolveAniPm(ctx) },
@@ -693,7 +706,7 @@ const PROVIDER_ORDER_BASE=[
   // The owner's additions, in the order they were given. VidLink was already
   // here with the same address, so it is listed once, not twice.
   'cinesrc','smashystream','videasy','111movies','vidfast','embedmaster','vidqueen','cinezo',
-  'vidy','vidbolt','atlantic','aether','stellar','vidmario','vidlink','vidspark','bingr',
+  'vidy','vidbolt','atlantic','aether','stellar','vidmario','vidlink','vidspark','vidly',
   'peachify','cinemaos',
   // The rest, as before
   'vidking','vidsrc_xyz','vidsrc_sbs','vidsrc_to','superembed','autoembed',
