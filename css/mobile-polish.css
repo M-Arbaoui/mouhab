@@ -1,0 +1,37 @@
+/* mobile only */
+@media (max-width:800px){
+  /* 1 buttons on one row */
+  .hero-actions,.hA-actions{flex-wrap:nowrap!important;gap:8px!important}
+  .hero-actions .btn-primary,.hero-actions .btn-ghost,.hA-actions .btn-primary,.hA-actions .btn-ghost{padding:10px 12px!important;font-size:12.5px!important;white-space:nowrap;flex:0 1 auto}
+  /* 3 home hero */
+  .hero-eyebrow-sep,.hero-greeting:empty{display:none!important}
+  .hero-content{padding-bottom:84px!important}
+  /* 4 contrast */
+  .hero-meta,.hero-overview,.hA-meta,.hA-ov{text-shadow:0 1px 8px rgba(0,0,0,.85)}
+  #hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:60%;background:linear-gradient(to top,rgba(0,0,0,.88),transparent);pointer-events:none;z-index:0}
+  .hero-content{position:relative;z-index:1}
+  /* 5 smaller category hero */
+  .hA-stage{height:clamp(250px,62vw,320px)!important}
+  /* 2 filters: one scrolling row */
+  .cat-bar{gap:8px!important;padding:8px 12px!important}
+  .cat-bar-end{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;gap:8px}
+  .cat-bar-end::-webkit-scrollbar{display:none}
+  .cat-bar-end>*{flex-shrink:0}
+}
+@media (max-width:800px){
+  /* 7 title page */
+  .tp-hero-row{padding:70px 18px 18px!important;gap:12px!important}
+  .tp-poster-wrap{width:150px!important}
+  .tp-title{font-size:30px!important;margin-bottom:8px!important}
+  .tp-tagline{display:none!important}
+  .tp-info-col .tp-overview{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .tp-actions{margin-top:12px!important}
+  .tp-watch-main{flex:1 1 auto}
+  .tp-stage-bg::after{background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,.15) 30%,rgba(0,0,0,.75) 70%,#000 100%)!important}
+  .tp-backdrop,.tp-backdrop-lq{background-size:cover!important;background-position:center top!important;-webkit-mask-image:none!important;mask-image:none!important}
+  .tp-stage-bg{-webkit-mask-image:none!important;mask-image:none!important}
+  .tp-backdrop-vignette{display:none!important}
+}
+@media (max-width:800px){
+  .hA-card::after{background:linear-gradient(to top,rgba(0,0,0,.97) 0%,rgba(0,0,0,.9) 45%,rgba(0,0,0,.55) 70%,rgba(0,0,0,.15) 88%,transparent 100%)!important}
+}
