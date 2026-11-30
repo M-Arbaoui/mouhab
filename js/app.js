@@ -1073,6 +1073,10 @@ function closeSearch(){
   const grid=document.getElementById('search-overlay-results');if(grid)grid.innerHTML='';
   const countEl=document.getElementById('search-result-count');if(countEl)countEl.textContent='';
 }
+function openTitleFromSearch(item){
+  const q=(document.getElementById('search-overlay-input')?.value||'').trim();
+  closeSearch();openTitlePage(item);S.searchReturn=q||null;
+}
 function clearSearchOnEmpty(q){if(!q.trim())renderSearchHist();}
 
 /* ── Search history ── */
@@ -1264,10 +1268,10 @@ function makeCard(item,opts={}){
     <div class="card-meta">${y}</div>`;
   wrap.appendChild(info);
 
-  wrap.addEventListener('click',e=>{if(e.target.closest('.card-fav'))return;closeSearch();openTitlePage(item);});
+  wrap.addEventListener('click',e=>{if(e.target.closest('.card-fav'))return;openTitleFromSearch(item);});
   wrap.addEventListener('keydown',e=>{
     if(e.target.closest('.card-fav')||e.target.closest('.card-play-icon'))return;
-    if(e.key==='Enter'||e.key===' '){e.preventDefault();closeSearch();openTitlePage(item);}
+    if(e.key==='Enter'||e.key===' '){e.preventDefault();openTitleFromSearch(item);}
   });
   favBtn.addEventListener('click',e=>{
     e.stopPropagation();
@@ -1662,6 +1666,7 @@ function resetOverviewToggle(ovId='tp-overview',btnId='tp-more'){
 }
 
 async function openTitlePage(item){
+  if(S.page!=='title')S.searchReturn=null;
   S.titleItem=item;
   S.titlePrevPage=S.lastPage||'home';
   const type=mtyp(item);
@@ -2744,7 +2749,11 @@ document.addEventListener('DOMContentLoaded',()=>{
   document.getElementById('player-source-hint-btn')?.addEventListener('click',()=>{hideSourceHint();openSrcPanel();});
   document.getElementById('player-source-hint-close')?.addEventListener('click',hideSourceHint);
   // Title page
-  document.getElementById('tp-back-btn')?.addEventListener('click',()=>goTo(S.titlePrevPage||'home',false,true));
+  document.getElementById('tp-back-btn')?.addEventListener('click',()=>{
+    const q=S.searchReturn;S.searchReturn=null;
+    goTo(S.titlePrevPage||'home',false,true);
+    if(q){openSearch();const inp=document.getElementById('search-overlay-input');if(inp){inp.value=q;handleSearchInput(q);}}
+  });
   document.getElementById('tp-share-btn')?.addEventListener('click',()=>{if(S.titleItem)shareCard(S.titleItem);});
   document.getElementById('tp-copy-link-btn')?.addEventListener('click',copyTitleLink);
   // Person
