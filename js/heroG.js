@@ -55,7 +55,7 @@
     prev.type=next.type='button';prev.setAttribute('aria-label','Previous');next.setAttribute('aria-label','Next');
     prev.innerHTML=ARW('m15 18-6-6 6-6');next.innerHTML=ARW('m9 18 6-6-6-6');
     const bars=document.createElement('div');bars.className='hA-bars';
-    const dots=picks.map((_,i)=>{const b=document.createElement('button');b.className='hero-dot';b.type='button';b.setAttribute('aria-label',`Show title ${i+1}`);b.innerHTML='<span class="hero-dot-fill"></span>';b.addEventListener('click',()=>go(i));bars.appendChild(b);return b;});
+    const dots=picks.map((_,i)=>{const b=document.createElement('button');b.className='hero-dot hA-thumb';b.type='button';b.setAttribute('aria-label',`Show title ${i+1}`);b.innerHTML='<span class="hero-dot-fill"></span>';b.style.setProperty('--th',`url("${imgBLq(picks[i].backdrop_path)}")`);b.addEventListener('click',()=>go(i));bars.appendChild(b);return b;});
     el.append(stage,prev,next,bars);
     const N=picks.length;let cur=0,moved=false;
     const SPAN=7000;
@@ -83,6 +83,18 @@
     stage.addEventListener('pointerup',end);stage.addEventListener('pointercancel',()=>{sx=null;});
     stage.addEventListener('dragstart',e=>e.preventDefault());
     window.addEventListener('pointerup',end);
+    if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+      let raf=0;
+      stage.addEventListener('pointermove',e=>{
+        if(raf)return;raf=requestAnimationFrame(()=>{raf=0;
+          const r=stage.getBoundingClientRect();
+          const x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+          el.style.setProperty('--tx',(x*2-1).toFixed(3));el.style.setProperty('--ty',(y*2-1).toFixed(3));
+          el.style.setProperty('--mx',(x*100).toFixed(1)+'%');el.style.setProperty('--my',(y*100).toFixed(1)+'%');
+        });
+      });
+      stage.addEventListener('pointerleave',()=>{el.style.setProperty('--tx',0);el.style.setProperty('--ty',0);});
+    }
     el.tabIndex=0;el.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1);else if(e.key==='ArrowLeft')go(cur-1);});
     layout();restart();
   }
