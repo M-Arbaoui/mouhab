@@ -36,5 +36,20 @@
   .hA-card::after{background:linear-gradient(to top,rgba(0,0,0,.97) 0%,rgba(0,0,0,.9) 45%,rgba(0,0,0,.55) 70%,rgba(0,0,0,.15) 88%,transparent 100%)!important}
 }
 @media (max-width:800px){
+  /* player: Prev/Next above Sources, sources in one scroll row */
+  .watch-col{display:flex!important;flex-direction:column}
+  .watch-col .player-ep-nav{order:-1}
+  .src-dock-tabs{flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:none}
+  .src-dock-tabs::-webkit-scrollbar{display:none}
+  .src-dock-tabs>*{flex-shrink:0}
+  .src-dock-hint{display:none!important}
+  /* smaller title logos so the cover shows */
+  .hA-title .title-logo,.cat-spot-title .title-logo{max-height:34px!important;max-width:55%!important}
+  .hero-title .title-logo{max-height:64px!important;max-width:65%!important}
+  .tp-title .title-logo{max-height:56px!important;max-width:60%!important}
+  .hA-title{font-size:22px!important}
+}
+@media (max-width:800px){
+  /* clean category hero: no description */
   .hA-ov,.cat-spot-ov{display:none!important}
 }

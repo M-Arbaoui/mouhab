@@ -16,6 +16,7 @@ const SHELL = [
   './css/heroG.css',
   './css/titleV.css',
   './css/pwa.css',
+  './css/mobile-polish.css',
   './js/app.min.js',
   './js/enhance.js',
   './js/heroG.js',
@@ -27,7 +28,6 @@ const SHELL = [
   './icon-maskable-192.png',
   './icon-maskable-512.png',
   './apple-touch-icon.png',
-  './css/mobile-polish.css',
 ];
 
 const EMBED_HOSTS = new Set([

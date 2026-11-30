@@ -408,7 +408,7 @@ function playItem(item){
 function catSpotlight(name,items){
   const el=document.getElementById(`${name}-spot`),st=catState[name];if(!el||!st)return;
   clearInterval(st.spotTimer);
-  const picks=items.filter(i=>i.backdrop_path).slice(0,6);
+  const picks=seededShuffle(items.filter(i=>i.backdrop_path).slice(0,18),heroSlot()+name.length).slice(0,6);
   if(!picks.length){el.className='cat-spot none';el.innerHTML='';return;}
   el.className='frame cat-spot ready';
   el.innerHTML=`
@@ -1506,10 +1506,38 @@ async function loadBecauseYouWatched(seen){
   await fillRail(document.getElementById('rail-because'),()=>Promise.resolve(items),{dedupe:seen});
 }
 
+/* ── Hero mix: changes every 2 hours ── */
+const heroSlot=()=>Math.floor(Date.now()/(2*3600*1000));
+function seededShuffle(arr,seed){
+  const a=[...arr];let x=(seed*9301+49297)%233280||1;
+  const rnd=()=>{x=(x*9301+49297)%233280;return x/233280;};
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+  return a;
+}
+async function heroMix(){
+  const slot=heroSlot();
+  try{
+    const lists=await Promise.all([A.trending(),A.movies(),A.tv(),A.topRated(),A.topTV(),A.animeTV(),A.nowPlaying()].map(p=>p.catch(()=>[])));
+    const seen=new Set(),out=[];
+    const pools=lists.map((l,i)=>seededShuffle(l.filter(x=>x.backdrop_path),slot+i*7));
+    for(const it of pools[0].slice(0,3)){seen.add(it.id);out.push(it);}
+    for(let r=0;out.length<7&&r<5;r++){
+      const order=seededShuffle(pools.map((_,i)=>i).slice(1),slot+r);
+      for(const i of order){
+        const it=pools[i][r];if(!it||seen.has(it.id))continue;
+        seen.add(it.id);out.push(it);if(out.length>=7)break;
+      }
+    }
+    S._heroSlot=slot;
+    return seededShuffle(out,slot);
+  }catch(_){return [];}
+}
+
 async function loadHome(){
   loadBar.start();
   const trending=await A.trending();
-  if(trending.length)setupHero(trending);
+  const hm=await heroMix();
+  if(hm.length)setupHero(hm);else if(trending.length)setupHero(trending);
   refreshContRow();
   const seen=new Set();
   // Broad rails stay sequential — they draw from overlapping pools (trending,
@@ -2498,7 +2526,7 @@ setInterval(async()=>{
   if(!trending.length)return;
   const idx=Math.floor(Math.random()*Math.min(trending.length,10));
   const shuffled=[...trending.slice(idx),...trending.slice(0,idx)];
-  setupHero(shuffled);
+  if(S._heroSlot!==heroSlot()){const hm=await heroMix();if(hm.length)setupHero(hm);}
   const rail=document.getElementById('rail-trending');
   if(rail)fillRail(rail,A.trending,{ranked:true});
 },5*60*1000);
