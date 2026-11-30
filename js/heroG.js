@@ -5,9 +5,44 @@
   const PLUS='<path d="M12 5v14M5 12h14"/>',CHECK='<path d="M20 6 9 17l-5-5"/>';
   const STAR='<svg class="cs-star" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21.1 7 14.2 2 9.3l6.9-1z"/></svg>';
   const ARW=d=>`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+  const ambCache={};
+  function amb(item){
+    const p=item&&item.backdrop_path;if(!p)return;
+    const set=c=>document.documentElement.style.setProperty('--amb',c);
+    if(ambCache[p])return set(ambCache[p]);
+    const im=new Image();im.crossOrigin='anonymous';
+    im.onload=()=>{try{
+      const cv=document.createElement('canvas');cv.width=8;cv.height=5;
+      const cx=cv.getContext('2d');cx.drawImage(im,0,0,8,5);
+      const d=cx.getImageData(0,0,8,5).data;let r=0,g=0,b=0,n=0;
+      for(let k=0;k<d.length;k+=4){r+=d[k];g+=d[k+1];b+=d[k+2];n++;}
+      r/=n;g/=n;b/=n;const m=(r+g+b)/3;
+      const f=1.5;r=Math.min(255,Math.max(0,m+(r-m)*f));g=Math.min(255,Math.max(0,m+(g-m)*f));b=Math.min(255,Math.max(0,m+(b-m)*f));
+      const mx=Math.max(r,g,b)||1,k2=Math.min(1.6,200/mx);
+      ambCache[p]=[r*k2,g*k2,b*k2].map(Math.round).join(',');set(ambCache[p]);
+    }catch(_){}};
+    im.src=imgBLq(p);
+  }
+  function surprise(name,el){
+    const head=el.parentElement&&el.parentElement.querySelector('.cat-head');
+    if(!head||head.querySelector('.hA-surprise'))return;
+    const b=document.createElement('button');b.type='button';b.className='hA-surprise';b.innerHTML='<span>\u2726</span> Surprise me';
+    b.addEventListener('click',()=>{
+      const st=catState[name]||{};
+      const all=[...(st._pool||[]),...(st.buffer||[])];
+      let pool=all.filter(i=>(i.vote_average||0)>=7&&i.backdrop_path);
+      if(!pool.length)pool=all;
+      if(!pool.length)return;
+      let it=pool[Math.floor(Math.random()*pool.length)];
+      if(b._last&&pool.length>1)while(it.id===b._last)it=pool[Math.floor(Math.random()*pool.length)];
+      b._last=it.id;openTitlePage(it);
+    });
+    head.appendChild(b);
+  }
   function spot(name,items){
     const el=document.getElementById(`${name}-spot`),st=catState[name];if(!el||!st)return;
     clearInterval(st.spotTimer);
+    st._pool=items.slice();
     const picks=items.filter(i=>i.backdrop_path).slice(0,7);
     if(picks.length<3){el.className='cat-spot none';el.innerHTML='';return;}
     el.className='cat-spot hA ready';el.innerHTML='';
@@ -57,6 +92,7 @@
     const bars=document.createElement('div');bars.className='hA-bars';
     const dots=picks.map((_,i)=>{const b=document.createElement('button');b.className='hero-dot hA-thumb';b.type='button';b.setAttribute('aria-label',`Show title ${i+1}`);b.innerHTML='<span class="hero-dot-fill"></span>';b.style.setProperty('--th',`url("${imgBLq(picks[i].backdrop_path)}")`);b.addEventListener('click',()=>go(i));bars.appendChild(b);return b;});
     el.append(stage,prev,next,bars);
+    surprise(name,el);
     const N=picks.length;let cur=0,moved=false;
     const SPAN=7000;
     function layout(){
@@ -66,7 +102,7 @@
         c.classList.toggle('on',d===0);
         c.style.visibility=Math.abs(d)>1?'hidden':'visible';
         c.setAttribute('aria-hidden',d===0?'false':'true');
-        if(d===0){c._sync();c._fill();}
+        if(d===0){c._sync();c._fill();amb(picks[i]);}
       });
       dots.forEach((x,k)=>{x.classList.remove('active');if(k===cur){void x.offsetWidth;x.classList.add('active');x.firstChild.style.animationDuration=SPAN+'ms';}});
     }

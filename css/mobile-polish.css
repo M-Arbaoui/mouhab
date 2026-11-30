@@ -102,3 +102,10 @@
   .hA-thumb .hero-dot-fill{position:absolute;left:0;bottom:0;height:3px;width:0;background:#c9a96e;border-radius:0}
   .hA-thumb.active .hero-dot-fill{animation:heroDotFill 7s linear forwards}
 }
+
+/* ===== Ambient color + Surprise me ===== */
+body:has(.page.active .cat-spot.hA)::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 80% 55% at 50% 30%,rgba(var(--amb,201,169,110),.42),rgba(var(--amb,201,169,110),.14) 45%,transparent 75%)}
+.cat-head{display:flex;align-items:center;flex-wrap:wrap}
+.hA-surprise{margin-left:auto;display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(201,169,110,.7);color:#c9a96e;background:rgba(201,169,110,.08);border-radius:999px;padding:10px 20px;font:600 13px/1 inherit;font-family:inherit;letter-spacing:.04em;cursor:pointer;transition:background .2s,transform .2s}
+.hA-surprise:hover{background:rgba(201,169,110,.18);transform:translateY(-1px)}
+@media(max-width:700px){.hA-surprise{padding:8px 14px;font-size:12px}}
