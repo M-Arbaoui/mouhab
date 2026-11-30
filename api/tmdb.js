@@ -1,6 +1,6 @@
 /* ═══════════════════════════════════════════════
-   Watchy. — api/tmdb/[...path].js
-   Vercel serverless function (catch-all route).
+   Watchy. — api/tmdb.js
+   Vercel serverless function (rewritten from /api/tmdb/*).
    Proxy for the TMDB API. The browser calls
    /api/tmdb/<tmdb-path>?<params> and this function adds
    the API key server-side from the TMDB_KEY
@@ -49,7 +49,7 @@ module.exports = async function handler(req, res) {
   }
 
   // req.query.path is everything after /api/tmdb/, as an array of
-  // segments (Vercel catch-all route). Join it back into the TMDB path.
+  // segments (via vercel.json rewrite). Join it back into the TMDB path.
   const segs = req.query.path;
   const tmdbPath = '/' + (Array.isArray(segs) ? segs.join('/') : String(segs || ''));
   const top = tmdbPath.split('/')[1] || '';
