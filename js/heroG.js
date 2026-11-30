@@ -200,7 +200,7 @@
     f.append(mk('want','Want'),mk('watched','Watched'),rm);
     w.appendChild(f);return w;
   }
-  function renderCont(){
+  function renderCont(){const _s=$('.ml-cont');if(_s){_s.hidden=true;return;}
     const sec=$('.ml-cont'),row=$('.ml-cont-row');row.textContent='';
     const list=(S.hist||[]).filter(i=>{const t=i.media_type||mtyp(i);const p=itemProgress(i.id,t);return p>=3&&p<92;}).slice(0,12);
     if(!list.length){sec.hidden=true;return;}
