@@ -27,6 +27,7 @@ const SHELL = [
   './icon-maskable-192.png',
   './icon-maskable-512.png',
   './apple-touch-icon.png',
+  './css/mobile-polish.css',
 ];
 
 const EMBED_HOSTS = new Set([
