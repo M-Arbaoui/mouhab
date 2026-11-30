@@ -10,9 +10,14 @@
     if(S.page&&S.page!=='home'){goTo('home');return true;}
     return false;
   }
-  var guard=function(){try{history.pushState({wg:1},'',location.href);}catch(_){}};
-  guard();
+  /* Chrome ignores history entries added without a tap, so a guard entry is added on taps. */
+  var armed=false;
+  var guard=function(){try{history.pushState({wg:1},'',location.href);armed=true;}catch(_){}};
+  var arm=function(){if(!armed)guard();};
+  document.addEventListener('click',arm,true);
+  document.addEventListener('touchend',arm,true);
   window.addEventListener('popstate',function(){
+    armed=false;
     if(handleBack())guard();
   });
 })();
