@@ -57,3 +57,17 @@
 /* all screens: Prev/Next above Sources */
 .watch-col{display:flex;flex-direction:column}
 .watch-col .player-ep-nav{order:-1}
+
+/* category hero: mouse drag like touch + same title size everywhere */
+.hA-stage{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+.hA-stage:active{cursor:grabbing}
+.hA-stage img,.hA-stage .title-logo{-webkit-user-drag:none;user-drag:none}
+.hA-title{min-height:44px;display:flex;align-items:flex-end;font-size:28px!important}
+.hA-title .title-logo{height:auto;width:auto;max-height:44px!important;max-width:min(60%,260px)!important;object-fit:contain;object-position:left bottom}
+@media (min-width:801px){.hA-title{min-height:60px;font-size:36px!important}.hA-title .title-logo{max-height:60px!important;max-width:min(50%,340px)!important}}
+@media (max-width:800px){.hA-title{font-size:22px!important;min-height:36px}.hA-title .title-logo{max-height:34px!important;max-width:55%!important}}
+
+/* slow zoom on the active hero backdrop */
+@keyframes hAkb{from{scale:1}to{scale:1.08}}
+.cat-spot.hA .hA-card.on .hA-bg{animation:hAkb 14s ease-out both}
+@media (prefers-reduced-motion:reduce){.cat-spot.hA .hA-card.on .hA-bg{animation:none}}

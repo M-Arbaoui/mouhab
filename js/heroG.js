@@ -81,6 +81,8 @@
     stage.addEventListener('pointermove',e=>{if(sx!==null&&Math.abs(e.clientX-sx)>12)moved=true;});
     const end=e=>{if(sx===null)return;const dx=e.clientX-sx;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(e.clientY-sy)*1.2)go(cur+(dx<0?1:-1));sx=null;setTimeout(()=>moved=false,0);};
     stage.addEventListener('pointerup',end);stage.addEventListener('pointercancel',()=>{sx=null;});
+    stage.addEventListener('dragstart',e=>e.preventDefault());
+    window.addEventListener('pointerup',end);
     el.tabIndex=0;el.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1);else if(e.key==='ArrowLeft')go(cur-1);});
     layout();restart();
   }
