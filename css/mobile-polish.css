@@ -71,3 +71,17 @@
 @keyframes hAkb{from{scale:1}to{scale:1.08}}
 .cat-spot.hA .hA-card.on .hA-bg{animation:hAkb 14s ease-out both}
 @media (prefers-reduced-motion:reduce){.cat-spot.hA .hA-card.on .hA-bg{animation:none}}
+
+/* ===== Category hero: elegant (V3) + full-screen hero ===== */
+.cat-spot.hA .hA-stage{height:calc(100vh - var(--nav-h) - 70px);height:calc(100svh - var(--nav-h) - 70px);min-height:340px}
+.cat-spot.hA .hA-arrow{top:50%!important;margin-top:-22px}
+.hA-card{border-radius:28px!important}
+.hA-card::after{background:linear-gradient(to top,rgba(0,0,0,.92) 0%,rgba(0,0,0,.45) 38%,transparent 66%),linear-gradient(to right,rgba(0,0,0,.65) 0%,transparent 60%)!important}
+.hA-title{font-weight:300!important;letter-spacing:.01em!important;font-size:clamp(30px,3.6vw,52px)!important;position:relative;padding-top:16px}
+.hA-title::before{content:"";position:absolute;left:0;top:0;width:44px;height:2px;background:var(--gold,#c9a96e);border-radius:2px}
+.hA-meta{text-transform:uppercase;letter-spacing:.12em;font-size:11px!important}
+.hA-actions .btn-primary,.hA-actions .btn-ghost{border-radius:999px!important}
+.hA-actions .btn-ghost{background:rgba(255,255,255,.08);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.hA-bars .hero-dot{height:2px}
+.hA-bars .hero-dot.active{width:48px;background:rgba(201,169,110,.4)}
+@media(max-width:800px){.hA-title{font-size:22px!important;padding-top:12px}.cat-spot.hA .hA-stage{height:calc(100svh - var(--nav-h) - 150px)!important}}
