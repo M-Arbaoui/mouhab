@@ -53,3 +53,7 @@
   /* clean category hero: no description */
   .hA-ov,.cat-spot-ov{display:none!important}
 }
+
+/* all screens: Prev/Next above Sources */
+.watch-col{display:flex;flex-direction:column}
+.watch-col .player-ep-nav{order:-1}

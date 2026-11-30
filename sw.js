@@ -4,9 +4,9 @@
    Network-first: TMDB API
    Never cache: stream embeds
    ═══════════════════════════════════════════════ */
-const CACHE     = 'watchy-shell-v21h';
-const API_CACHE = 'watchy-api-v21h';
-const IMG_CACHE = 'watchy-img-v21h';
+const CACHE     = 'watchy-shell-v21i';
+const API_CACHE = 'watchy-api-v21i';
+const IMG_CACHE = 'watchy-img-v21i';
 
 const SHELL = [
   './',
