@@ -1,0 +1,3 @@
+/* Gold arrow cursor (desktop only; phones have no cursor) */
+html, body { cursor: url('../cursor.png') 3 2, auto; }
+a, button, [role="button"], select, label, summary { cursor: pointer; }
