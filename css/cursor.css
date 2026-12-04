@@ -1,3 +1,2 @@
-/* Gold arrow cursor (desktop only; phones have no cursor) */
-html, body { cursor: url('../cursor.png') 3 2, auto; }
-a, button, [role="button"], select, label, summary { cursor: pointer; }
+/* Gold arrow cursor everywhere on desktop (phones have no cursor) */
+*:not(.hA-stage), *:not(.hA-stage)::before, *:not(.hA-stage)::after { cursor: url('../cursor.png') 2 1, default !important; }
